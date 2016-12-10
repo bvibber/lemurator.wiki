@@ -11,19 +11,21 @@ Low level goals:
 * try to be general enough to be usable by emulators for other 32-bit ISAs in future
 
 Later goals:
-* system level emulation with devices (see v86 for now)
-* emulate filesystem etc
+* system level emulation with devices (plug into v86?)
+* and/or emulate filesystem access etc in user mode
+
+Someday goals:
 * x86_64 guest support (needs int64 in js first)
 * GPU (see virtio-gpu in QEMU, virglrenderer)
 
 Related projects:
-* emscripten - LLVM to JS translation for C/C++ and similar programs, with relooper algorithm
-* asm.js - subset of JS with efficient compilation characteristics for static code
-* QEMU - (native) system and Linux user mode emulation using dynamic binary translation
-* copy.sh/v86 - JS x86 emulator with nicely readable code, using interpreter loop. Not super fast but does system emulation, can boot some older linuxes
+* [emscripten](http://emscripten.org/) - LLVM to JS translation for C/C++ and similar programs, with relooper algorithm
+* [asm.js](http://asmjs.org/) - subset of JS with efficient compilation characteristics for static code
+* [QEMU](http://wiki.qemu.org/) - (native) system and Linux user mode emulation using dynamic binary translation
+* [v86](http://copy.sh/v86) - JS x86 emulator with nicely readable code, using interpreter loop. Not super fast but does system emulation, can boot some older linuxes
 
 Notes
-* memory management is probably a lot simpler for single process user case than a system... but clone(2) threading would require the still non standard SharedArrayBuffer... default process location in virtual ram is not conducive though.
+* memory management is probably a lot simpler for single process user case than a system, could theoretically do a single array? but clone(2) threading would require the still non standard SharedArrayBuffer... and default process location in virtual ram is not conducive, wants to map at a high address on x86 :(
 * start with just pushing stdout for static binaries :)
-* move on to some basic i/o
+* move on to some basic filesystem i/o
 * at some point, evaluate difficulties of a complete kernel syscall interface versus full system emulation. Decide whether worth doing the kernel well enough to run a small GUI distribution, versus loading a real Linux into system and just emulating hardware. All about the mmu ?
