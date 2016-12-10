@@ -17,6 +17,7 @@ Later goals:
 Someday goals:
 * x86_64 guest support (needs int64 in js first)
 * GPU (see virtio-gpu in QEMU, virglrenderer)
+* WebAssembly output? Is this feasible with the way compilation is done?
 
 Related projects:
 * [emscripten](http://emscripten.org/) - LLVM to JS translation for C/C++ and similar programs, with relooper algorithm
