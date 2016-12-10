@@ -23,5 +23,7 @@ Related projects:
 * copy.sh/v86 - JS x86 emulator with nicely readable code, using interpreter loop. Not super fast but does system emulation, can boot some older linuxes
 
 Notes
-* memory management is probably a lot simpler for single process user case than a system... but threading would require the still non standard SharedArrayBuffer
-
+* memory management is probably a lot simpler for single process user case than a system... but clone(2) threading would require the still non standard SharedArrayBuffer
+* start with just pushing stdout for static binaries :)
+* move on to some basic i/o
+* at some point, evaluate difficulties of a complete kernel syscall interface versus full system emulation. Decide whether worth doing the kernel well enough to run a small GUI distribution, versus loading a real Linux into system and just emulating hardware. All about the mmu ?
