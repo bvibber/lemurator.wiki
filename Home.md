@@ -1,0 +1,27 @@
+Welcome to the lemurator wiki!
+
+High level goals:
+* run unmodified x86 Linux binaries on JS in browser/node
+* be fast!
+
+Low level goals:
+* partial user-mode Linux syscall emulation for JS code running in emulator (enough for benchmark definitely; enough for GUI if having fun doing it)
+* fast x86 emulation in JS using dynamic translation of instruction traces to JS functions
+* speed up the JS translation with loop reconstruction to make best use of JIT
+* try to be general enough to be usable by emulators for other 32-bit ISAs in future
+
+Later goals:
+* system level emulation with devices (see v86 for now)
+* emulate filesystem etc
+* x86_64 guest support (needs int64 in js first)
+* GPU (see virtio-gpu in QEMU, virglrenderer)
+
+Related projects:
+* emscripten - LLVM to JS translation for C/C++ and similar programs, with relooper algorithm
+* asm.js - subset of JS with efficient compilation characteristics for static code
+* QEMU - (native) system and Linux user mode emulation using dynamic binary translation
+* copy.sh/v86 - JS x86 emulator with nicely readable code, using interpreter loop. Not super fast but does system emulation, can boot some older linuxes
+
+Notes
+* memory management is probably a lot simpler for single process user case than a system... but threading would require the still non standard SharedArrayBuffer
+
