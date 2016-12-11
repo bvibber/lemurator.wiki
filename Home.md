@@ -30,3 +30,4 @@ Notes
 * start with just pushing stdout for static binaries :)
 * move on to some basic filesystem i/o
 * at some point, evaluate difficulties of a complete kernel syscall interface versus full system emulation. Decide whether worth doing the kernel well enough to run a small GUI distribution, versus loading a real Linux into system and just emulating hardware. All about the mmu ?
+* v86 does a lot of stuff like setting flags even when not used; QEMU does an optimization pass to remove these when flags not used. How feasible, how much difference?
